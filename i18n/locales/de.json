@@ -1,0 +1,55 @@
+{
+  "hero.headline": "Formcentric-Integration",
+  "hero.subheadline": "Referenzintegration von Formcentric mit TypeScript, Komponenten-Wrappern und Headless-/Cloud-Entwicklungsmodi",
+  "cta_button_label": "Beispielformulare ansehen",
+  "form_link_label": "Beispielformulare",
+  "single_form_link_label": "Beispielformular",
+  "docs_link_label": "Doku",
+
+  "overview.title": "Über diese Integration",
+  "overview.description": "Dieses Repository zeigt, wie Formcentric-Formulare in moderne Frontend-Anwendungen integriert werden können – mit Best Practices für Lifecycle-Management, TypeScript-Unterstützung und produktionsreife Patterns.",
+  "overview.what_is_formcentric": "Was ist Formcentric?",
+  "overview.formcentric_description": "Formcentric ist eine Plattform für Formularmanagement und Automatisierung zur Erstellung, Verwaltung und Einbettung dynamischer Formulare mit erweiterter Logik, Workflows und Integrationen.",
+
+  "features.title": "Features",
+  "features.form_embedding": "Formular-Einbettung",
+  "features.form_embedding_desc": "Framework-Komponenten-Wrapper für saubere Formularintegration",
+  "features.lifecycle": "Lifecycle-Management",
+  "features.lifecycle_desc": "Komponentenbasierter Lifecycle über Formcentric-Client-Adapter für ordnungsgemäße Initialisierung und Bereinigung",
+  "features.typescript": "TypeScript-Unterstützung",
+  "features.typescript_desc": "Vollständige Typsicherheit mit TypeScript-Deklarationen",
+
+  "how_it_works.title": "Wie es funktioniert",
+  "how_it_works.intro": "Die Integration folgt einem sauberen, komponentenbasierten Pattern:",
+  "how_it_works.step1_title": "1. Formular-Einbettung via Komponente",
+  "how_it_works.step1_desc": "Formulare werden mit der {component}-Komponente und einer eindeutigen Formular-ID eingebettet. Die Komponente verwaltet Mounten und Bereinigung intern.",
+  "how_it_works.step2_title": "2. Runtime-Konfiguration",
+  "how_it_works.step2_desc": "Cloud/Headless-Modus und Formular-IDs werden über gemeinsame Runtime-Konfigurationsdateien bereitgestellt.",
+  "how_it_works.step3_title": "3. Kontrolliertes Theme-Loading",
+  "how_it_works.step3_desc": "Theme-Script und Variablen werden clientseitig gebündelt und an den Wrapper übergeben.",
+  "how_it_works.important_note": "Hinweis:",
+  "how_it_works.important_note_text": "Die {component}-Integration ist clientseitig, da die Runtime Browser-APIs benötigt. Auf Seitenebene ist kein zusätzliches Setup erforderlich.",
+
+  "code_example.title": "Verwendungsbeispiel",
+  "code_example.view_source": "Quellcode auf GitHub ansehen",
+  "landing.formless_description": "Diese Startseite ist absichtlich ohne Formular, damit das Basis-Netzwerkverhalten ohne Formcentric-Payloads geprüft werden kann.",
+  "landing.integration_docs": "Integrationsdoku: Verwenden Sie single-form für ein eingebundenes Formular und forms für mehrere eingebundene Formulare.",
+  "landing.route_root": "GET / -> kein Formular-Mount, keine formapp-Payload",
+  "landing.route_single": "GET /single-form -> ein eingebundenes Formular",
+  "landing.route_forms": "GET /forms -> mehrere eingebundene Formulare",
+  "landing.open_single_form": "Einzelformular-Seite öffnen",
+  "landing.open_multiple_forms": "Mehrere-Formulare-Seite öffnen",
+
+  "forms.title": "Beispielformulare",
+  "forms.description": "Diese Seite mountet mehrere Formulare.",
+  "single_form.title": "Beispielformular",
+  "single_form.description": "Diese Seite mountet genau ein Formular.",
+  "single_form.no_cloud_forms": "Keine Cloud-Formular-IDs konfiguriert.",
+
+  "resources.title": "Ressourcen & Dokumentation",
+  "resources.github": "GitHub-Repository",
+  "resources.formcentric_docs": "Formcentric-Dokumentation",
+  "resources.framework_docs": "Framework-Dokumentation",
+
+  "footer.description": "Dies ist eine Referenzimplementierung für die Integration von Formcentric in moderne Frontend-Anwendungen. Verwenden Sie sie als Vorlage für Ihre eigenen Projekte."
+}

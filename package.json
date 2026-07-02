@@ -1,0 +1,13 @@
+{
+    "name": "formcentric-client-examples",
+    "version": "1.0.0",
+    "description": "Example workspace for Formcentric Client integrations.",
+    "private": true,
+    "keywords": [
+        "formcentric",
+        "forms",
+        "react",
+        "vue",
+        "nuxt"
+    ]
+}

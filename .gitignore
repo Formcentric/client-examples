@@ -1,0 +1,30 @@
+# Misc
+.DS_Store
+.fleet
+.idea
+.vscode
+
+# Node dependencies (workspace root + all packages)
+node_modules
+**/node_modules
+.pnpm-store
+
+# Logs
+logs
+*.log
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# React build output
+react/dist
+
+# Nuxt dev/build outputs
+nuxt/.output
+nuxt/.data
+nuxt/.nuxt
+nuxt/.nitro
+nuxt/.cache
+nuxt/dist

@@ -1,0 +1,55 @@
+{
+  "hero.headline": "Formcentric Integration",
+  "hero.subheadline": "Reference integration of Formcentric with TypeScript, component wrappers, and headless/cloud development setup",
+  "cta_button_label": "See example forms",
+  "form_link_label": "Example Forms",
+  "single_form_link_label": "Example Form",
+  "docs_link_label": "Docs",
+
+  "overview.title": "About This Integration",
+  "overview.description": "This repository demonstrates how to integrate Formcentric forms into modern frontend applications using best practices for lifecycle management, TypeScript support, and production-ready patterns.",
+  "overview.what_is_formcentric": "What is Formcentric?",
+  "overview.formcentric_description": "Formcentric is a form management and automation platform for creating, managing, and embedding dynamic forms with advanced logic, workflows, and integrations.",
+
+  "features.title": "Features",
+  "features.form_embedding": "Form Embedding",
+  "features.form_embedding_desc": "Framework component wrapper for clean form integration",
+  "features.lifecycle": "Lifecycle Management",
+  "features.lifecycle_desc": "Component-based lifecycle handling via Formcentric client adapters for proper initialization and cleanup",
+  "features.typescript": "TypeScript Support",
+  "features.typescript_desc": "Full type safety with TypeScript declarations",
+
+  "how_it_works.title": "How It Works",
+  "how_it_works.intro": "The integration follows a clean, component-based pattern:",
+  "how_it_works.step1_title": "1. Form Embedding via Component",
+  "how_it_works.step1_desc": "Forms are embedded using the {component} component with a unique form ID. The component handles mounting and cleanup internally.",
+  "how_it_works.step2_title": "2. Runtime Configuration",
+  "how_it_works.step2_desc": "Cloud/headless mode and form IDs are provided through shared runtime config files.",
+  "how_it_works.step3_title": "3. Controlled Theme Loading",
+  "how_it_works.step3_desc": "Theme script and variables are bundled client-side and passed to the wrapper.",
+  "how_it_works.important_note": "Note:",
+  "how_it_works.important_note_text": "The {component} integration is client-side because the runtime requires browser APIs. No extra page-level setup is needed.",
+
+  "code_example.title": "Example Usage",
+  "code_example.view_source": "View source code on GitHub",
+  "landing.formless_description": "This landing page is intentionally formless so you can verify baseline network behavior without Formcentric payloads.",
+  "landing.integration_docs": "Integration docs: use single-form to test one mounted form and forms to test multiple mounted forms.",
+  "landing.route_root": "GET / -> no form mount, no formapp payload",
+  "landing.route_single": "GET /single-form -> one mounted form",
+  "landing.route_forms": "GET /forms -> multiple mounted forms",
+  "landing.open_single_form": "Open Single Form Page",
+  "landing.open_multiple_forms": "Open Multiple Forms Page",
+
+  "forms.title": "Example Forms",
+  "forms.description": "This page mounts multiple forms.",
+  "single_form.title": "Example Form",
+  "single_form.description": "This page mounts exactly one form.",
+  "single_form.no_cloud_forms": "No cloud form IDs configured.",
+
+  "resources.title": "Resources & Documentation",
+  "resources.github": "GitHub Repository",
+  "resources.formcentric_docs": "Formcentric Documentation",
+  "resources.framework_docs": "Framework Documentation",
+
+  "footer.description": "This is a reference implementation for integrating Formcentric into modern frontend applications. Use it as a template for your own projects."
+}
