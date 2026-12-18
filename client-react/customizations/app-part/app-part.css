@@ -1,0 +1,23 @@
+/* The class comes from componentProps['fieldBadge.root']; the tone from the part's own data. */
+.demo-field-badge {
+    display: inline-block;
+    justify-self: start;
+    width: fit-content;
+    margin-bottom: 0.35rem;
+    border-radius: 999px;
+    padding: 0.1rem 0.55rem;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.demo-field-badge[data-tone='success'] {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.demo-field-badge[data-tone='warning'] {
+    background: #fef3c7;
+    color: #92400e;
+}

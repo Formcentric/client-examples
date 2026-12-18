@@ -1,0 +1,43 @@
+.demo-arranged-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+}
+
+.demo-arranged-field {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.demo-arranged-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.demo-arranged-label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.demo-arranged-label .fc-hint {
+    top: 100%;
+}
+
+.demo-arranged-heading :is(.fc-label, .fc-counter, .fc-hint-button),
+.demo-arranged-field .fc-shortHint {
+    margin-block: 0;
+}
+
+.demo-arranged-heading .fc-counter {
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: var(--blue-extralight);
+    font-variant-numeric: tabular-nums;
+}

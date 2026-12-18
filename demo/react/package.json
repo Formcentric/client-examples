@@ -1,0 +1,19 @@
+{
+    "name": "@demo/react",
+    "private": true,
+    "type": "module",
+    "exports": {
+        "./page/*": "./page/pages/*.tsx",
+        "./page/components/*": "./page/components/*.tsx",
+        "./page/i18n": "./page/i18n/LocaleProvider.tsx"
+    },
+    "peerDependencies": {
+        "react": "catalog:",
+        "@types/react": "catalog:"
+    },
+    "peerDependenciesMeta": {
+        "@types/react": {
+            "optional": true
+        }
+    }
+}

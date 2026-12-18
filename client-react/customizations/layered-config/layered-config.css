@@ -1,0 +1,44 @@
+.example-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: 1.5rem;
+}
+
+.example-columns > figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.example-columns > figure > figcaption {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.875rem;
+    color: #475569;
+}
+
+/* ------------------------------------------------------------------ */
+/* Layered configuration example                                       */
+/* ------------------------------------------------------------------ */
+
+/* Section provider: brand tokens on the form container, read by the supplied components. */
+.demo-brand {
+    --fc-primary: #473f7d;
+    --fc-focus: #473f7d;
+    --fc-border-control: #b5b2cb;
+    --fc-surface-active: #ecebf7;
+    --fc-radius: 0.75rem;
+}
+
+/* Event form only: the class accumulates with demo-brand and overrides the accent. */
+.demo-brand-event {
+    --fc-primary: #b45309;
+    --fc-focus: #92400e;
+    --fc-border-control: #d6b38c;
+    --fc-surface-active: #fdf0e1;
+}
+
+.demo-brand-button {
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}

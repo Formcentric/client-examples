@@ -1,0 +1,49 @@
+/* A segmented control on the supplied theme's tokens, so it matches the other fields. The theme reads
+   its tokens with fallbacks; these fallbacks are the documented defaults. */
+.demo-segmented {
+    display: inline-flex;
+    justify-self: start;
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+    border: 1px solid var(--fc-border-control, #64748b);
+    border-radius: 999px;
+    padding: 0.25rem;
+    background: var(--fc-surface, #fff);
+}
+
+/* The field root carries the invalid state. */
+[aria-invalid='true'] > .demo-segmented {
+    border-color: var(--fc-danger, #b91c1c);
+}
+
+.demo-segment {
+    border: 0;
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.demo-segment:hover {
+    background: var(--fc-surface-active, #e2e8f0);
+}
+
+.demo-segment[aria-checked='true'] {
+    background: var(--fc-primary, #334155);
+    color: var(--fc-on-primary, #fff);
+}
+
+.demo-segment:focus-visible {
+    outline: 2px solid var(--fc-focus, #334155);
+    outline-offset: 2px;
+}
+
+.demo-segment:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}

@@ -1,0 +1,18 @@
+{
+    "extends": "../tsconfig.base.json",
+    "compilerOptions": {
+        "paths": {
+            "@/*": [
+                "./*"
+            ]
+        },
+        "types": [
+            "react",
+            "react-dom",
+            "node"
+        ]
+    },
+    "include": [
+        "customizations"
+    ]
+}

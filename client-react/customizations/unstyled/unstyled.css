@@ -1,0 +1,230 @@
+.demo-unstyled-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Unstyled example: own stylesheet on the stable fc-* element classes  */
+/* ------------------------------------------------------------------ */
+
+.demo-plain {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #1c1917;
+    --demo-ink: #1c1917;
+    --demo-accent: #b45309;
+}
+
+/* unstyled also drops the field gutters: restore them so neighbours in a row keep separate underlines. */
+.demo-plain .fc-form-page-fields {
+    margin-inline: -0.75rem;
+    row-gap: 1.5rem;
+}
+
+.demo-plain .fc-field {
+    padding-inline: 0.75rem;
+}
+
+/* The label keeps its functional flex layout, so the validation icon stays at the end of the row. */
+.demo-plain .fc-label {
+    margin-bottom: 0.35rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.demo-plain .fc-validation svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.demo-plain :is(.fc-input-input, .fc-textarea-input, .fc-dateField-input, .fc-comboBox-trigger) {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid var(--demo-ink);
+    background: transparent;
+    padding: 0.5rem 0;
+    font: inherit;
+    font-size: 1.1rem;
+    text-align: left;
+}
+
+.demo-plain .fc-comboBox-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+/* The list is positioned by the functional classes; give it a surface and plain options. */
+.demo-plain .fc-comboBox-listbox {
+    margin: 0;
+    padding: 0.25rem 0;
+    list-style: none;
+    border: 2px solid var(--demo-ink);
+    border-top: none;
+    background: #fffdf8;
+    box-shadow: 0 8px 20px rgb(28 25 23 / 0.12);
+}
+
+.demo-plain .fc-comboBox-option {
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+}
+
+.demo-plain .fc-comboBox-option[data-active='true'] {
+    background: #f5ede1;
+}
+
+.demo-plain .fc-comboBox-option[aria-selected='true'] {
+    color: var(--demo-accent);
+    font-weight: 700;
+}
+
+.demo-plain .fc-comboBox-trigger-chevron {
+    width: 1rem;
+    height: 1rem;
+}
+
+.demo-plain :is(.fc-input-input, .fc-textarea-input, .fc-dateField-input, .fc-comboBox-trigger):focus-visible {
+    outline: none;
+    border-bottom-color: var(--demo-accent);
+}
+
+/* The validation icon follows the field state: accent for an error, ink for a valid answer. */
+.demo-plain .fc-field:has([aria-invalid='true']) .fc-validation {
+    color: var(--demo-accent);
+}
+
+/* Date picker: the popup and calendar come from react-datepicker; style them like the combobox list. */
+.demo-plain .fc-dateField-popper {
+    z-index: 2;
+}
+
+.demo-plain .fc-dateField-calendar {
+    padding: 0.75rem;
+    border: 2px solid var(--demo-ink);
+    background: #fffdf8;
+    box-shadow: 0 8px 20px rgb(28 25 23 / 0.12);
+    font-size: 0.95rem;
+}
+
+.demo-plain .fc-dateField-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.demo-plain :is(.fc-dateField-header-previous, .fc-dateField-header-next, .fc-dateField-header-choice-trigger) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border: none;
+    background: transparent;
+    padding: 0.25rem 0.4rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.demo-plain :is(.fc-dateField-header-previous, .fc-dateField-header-next, .fc-dateField-header-choice-trigger):hover {
+    background: #f5ede1;
+}
+
+/* Month and year choices open their own list inside the calendar header. */
+.demo-plain .fc-dateField-header-choice {
+    position: relative;
+}
+
+.demo-plain .fc-dateField-header-choice-listbox {
+    position: absolute;
+    inset: 100% auto auto 0;
+    z-index: 1;
+    height: auto;
+    max-height: 14rem;
+    min-width: 100%;
+    margin: 0;
+    padding: 0.25rem 0;
+    overflow-y: auto;
+    list-style: none;
+    border: 2px solid var(--demo-ink);
+    background: #fffdf8;
+    box-shadow: 0 8px 20px rgb(28 25 23 / 0.12);
+}
+
+.demo-plain .fc-dateField-header-option {
+    padding: 0.35rem 0.75rem;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.demo-plain .fc-dateField-header-option[data-active='true'] {
+    background: #f5ede1;
+}
+
+.demo-plain .fc-dateField-header-option[aria-selected='true'] {
+    color: var(--demo-accent);
+    font-weight: 700;
+}
+
+.demo-plain .fc-dateField-header-chevron {
+    width: 0.75rem;
+    height: 0.75rem;
+}
+
+.demo-plain .react-datepicker__day-name,
+.demo-plain .react-datepicker__day {
+    display: inline-block;
+    width: 2.25rem;
+    line-height: 2.25rem;
+    text-align: center;
+}
+
+.demo-plain .react-datepicker__day-name {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.demo-plain .react-datepicker__day {
+    cursor: pointer;
+}
+
+.demo-plain .react-datepicker__day:hover,
+.demo-plain .react-datepicker__day--keyboard-selected {
+    background: #f5ede1;
+}
+
+.demo-plain .react-datepicker__day--outside-month {
+    color: #a8a29e;
+}
+
+.demo-plain .react-datepicker__day[aria-current='date'] {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.demo-plain .react-datepicker__day[aria-selected='true'] {
+    background: var(--demo-ink);
+    color: #fff;
+}
+
+.demo-plain .fc-feedback {
+    color: var(--demo-accent);
+    font-style: italic;
+}
+
+.demo-plain [class*='fc-button-'] {
+    border: 2px solid var(--demo-ink);
+    background: transparent;
+    padding: 0.6rem 1.4rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.demo-plain [class*='fc-button-']:hover {
+    background: var(--demo-ink);
+    color: #fff;
+}

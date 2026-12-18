@@ -1,0 +1,51 @@
+/* The popup renders in a portal outside the form, so it sets its own type and colours. */
+.demo-hint-popup {
+    max-width: min(22rem, calc(100vw - 2rem));
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    background: #1e293b;
+    color: #f8fafc;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    box-shadow: 0 10px 30px rgb(15 23 42 / 0.25);
+    transform-origin: var(--transform-origin);
+    transition:
+        opacity 120ms,
+        transform 120ms;
+}
+
+.demo-hint-popup[data-starting-style],
+.demo-hint-popup[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.96);
+}
+
+.demo-hint-popup p {
+    margin: 0;
+}
+
+.demo-hint-popup a {
+    color: inherit;
+}
+
+.demo-hint-arrow {
+    width: 12px;
+    height: 6px;
+    background: #1e293b;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.demo-hint-arrow[data-side='top'] {
+    bottom: -6px;
+}
+
+.demo-hint-arrow[data-side='bottom'] {
+    top: -6px;
+    transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .demo-hint-popup {
+        transition: none;
+    }
+}

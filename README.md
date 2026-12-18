@@ -1,11 +1,15 @@
 # Frontend Client Integration
 
-Monorepo with two aligned Formcentric integration demos:
+Monorepo with Formcentric integration demos:
 
-- `nuxt/` (`@formcentric/client-vue`)
-- `react/` (`@formcentric/client-react`)
+- `client/nuxt-bridge/`: Vue bridge from `@formcentric/client` (`@formcentric/client/bridges/vue`)
+- `client/react-bridge/`: React bridge from `@formcentric/client` (`@formcentric/client/bridges/react`)
+- `client-react/react/`: native React client (`@formcentric/client-react`), with a Customization gallery at `/customization`
+- `client-react/next/`: Next.js App Router page shell for the native React client
 
-Both apps share the same route behavior, runtime config source, and mostly shared translation keys.
+The React and Vue bridges in `client/` ship with `@formcentric/client` 5.0.0. The native React client is the separate
+package `@formcentric/client-react` 0.0.2. A native Vue client does not exist yet: `@formcentric/client-vue` 0.0.1 is an
+empty package, so Vue apps use the Vue bridge from `@formcentric/client`.
 
 ## Workspace Quick Start
 
@@ -15,28 +19,41 @@ Install once at repository root:
 pnpm install
 ```
 
-Run either app in cloud mode:
+Run a bridge app in cloud mode:
 
 ```bash
-pnpm -C nuxt dev-cloud
-pnpm -C react dev-cloud
+pnpm -C client/nuxt-bridge dev-cloud
+pnpm -C client/react-bridge dev-cloud
 ```
 
-Run either app in headless mode:
+Run the native React client in Vite or Next.js:
 
 ```bash
-pnpm -C nuxt dev-headless
-pnpm -C react dev-headless
+pnpm -C client-react/react dev-cloud
+pnpm -C client-react/react dev-headless
+pnpm -C client-react/next dev-cloud
+pnpm -C client-react/next dev-headless
 ```
 
-This repo is dev-server oriented for both apps (no app-level build/preview scripts are required for normal usage).
+Run a bridge app in headless mode:
 
-## Shared Configuration
+```bash
+pnpm -C client/nuxt-bridge dev-headless
+pnpm -C client/react-bridge dev-headless
+```
 
-Both apps read runtime config from root `config/`:
+## Integration Docs
 
-- `config/cloud.config.json`
-- `config/headless.config.json`
+The **Docs** link in each app opens the integration guide its package ships: `@formcentric/client-react` for Native React,
+`@formcentric/client` for the bridges. `/docs/<guide>` opens another guide, for example `/docs/sdk`; the app's language switch
+selects English or German.
+
+## Configuration
+
+All apps read runtime config from `demo/config/`:
+
+- `demo/config/cloud.config.json`
+- `demo/config/headless.config.json`
 
 Example `cloud.config.json`:
 
@@ -50,6 +67,9 @@ Example `cloud.config.json`:
 }
 ```
 
+Optionally, `"fcClaimForm": { "id": "…", "name": "Motor claim" }` selects the form for the native React app's
+`/customization/insurance-claim` page.
+
 Example `headless.config.json`:
 
 ```json
@@ -61,7 +81,7 @@ Example `headless.config.json`:
 
 ## Routes
 
-Both apps expose:
+Both bridge apps expose:
 
 - `/`: landing page (no form mount)
 - `/single-form`: exactly one mounted form
@@ -69,50 +89,30 @@ Both apps expose:
 
 If two cloud IDs are configured in `cloud.config.json`, `/forms` renders two forms.
 
-## Dev Proxy (Why It Exists)
-
-In cloud mode, Formcentric requests need to hit the configured cloud backend path (usually `/headless-server`).
-The local dev proxy exists to keep those requests same-origin from the browser perspective.
-
-What this solves:
-
-- avoids CORS/preflight friction during local development
-- keeps browser requests on your app origin while forwarding upstream to `fcUrl`
-- keeps cloud-mode behavior consistent between Nuxt and React
-
-How each app applies it:
-
-- Nuxt: `nitro.devProxy` in `nuxt/nuxt.config.ts`
-- React: `server.proxy` in `react/vite.config.ts`
-
-Proxy is enabled in `cloud` mode and disabled in `headless` mode.
-
 ## Form Integration Pattern
 
-Each app intentionally uses only two form components:
-
-- cloud form component (embed-id based)
-- headless form component (`data-url` + encrypted definition)
+Each app owns a `FormcentricDemoForm` component for both modes. Pages pass a `source` with the embed ID
+and, in headless mode, the encrypted form definition. The Nuxt component uses a `.client.vue` suffix to mount the Vue bridge in the browser.
 
 ## Safe SPA Contract (Universal)
 
-This contract applies to both adapter packages:
+This contract applies to both bridge entries of `@formcentric/client`:
 
-- `@formcentric/client-react`
-- `@formcentric/client-vue`
+- `@formcentric/client/bridges/react`
+- `@formcentric/client/bridges/vue`
 
 ### Usage Contract
 
-- Treat adapters as restart-based integration bridges, not fully controlled form widgets.
-- Use adapters only in client/browser runtime.
-- Provide mount config via top-level adapter props.
+- Treat bridges as restart-based integration bridges, not fully controlled form widgets.
+- Use bridges only in client/browser runtime.
+- Provide mount config via top-level bridge props.
 - Built-in restart triggers are:
   - `remountKey`
   - `embedId`
   - `formDefinition`
 - Most other config values are init-time props; changing them does not live-update a running instance.
 - If init-time config changes must apply, bump `remountKey`.
-- Theme assets are not bundled by the adapters. Provide CSS/template/variables (or runtime URLs) explicitly.
+- Theme assets are not bundled by the bridges. Provide CSS/template/variables (or runtime URLs) explicitly.
 - `onReady` / `@ready` signals completed initialization/start, not guaranteed first visible render.
 - `onError` / `@error` is the runtime/init error channel.
 
@@ -122,7 +122,7 @@ This contract applies to both adapter packages:
 - Do not use framework `key` changes to force reloads; use `remountKey`.
 - Do not pass newly created config objects every render and assume they apply live.
 - Do not remount form components due to unrelated UI state if form continuity matters.
-- Do not mix adapter lifecycle with separate manual lifecycle control for the same container.
+- Do not mix bridge lifecycle with separate manual lifecycle control for the same container.
 - Avoid concurrent mounts with the same `embedId` unless intentionally designed and tested.
 
 ### Best Practices
@@ -136,5 +136,6 @@ This contract applies to both adapter packages:
 
 ## App-specific Docs
 
-- Nuxt details: `nuxt/README.md`
-- React details: `react/README.md`
+- Nuxt details: `client/nuxt-bridge/README.md`
+- React bridge details: `client/react-bridge/README.md`
+- Native React client details: `client-react/react/README.md`

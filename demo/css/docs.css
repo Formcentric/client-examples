@@ -1,0 +1,12 @@
+/* The guide is the package's standalone HTML page; the frame fills the viewport below the site header
+   and the guide scrolls inside it, keeping its own sticky table of contents. */
+.docs-frame-page {
+    border-top: 1px solid var(--blue-light, #b5b2cb);
+}
+
+.docs-frame {
+    display: block;
+    width: 100%;
+    height: calc(100dvh - 7rem);
+    border: 0;
+}

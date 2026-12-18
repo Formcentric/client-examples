@@ -1,0 +1,23 @@
+/* ------------------------------------------------------------------ */
+/* componentProps example: classes added through componentProps         */
+/* ------------------------------------------------------------------ */
+
+/* Only one field is active at a time. The shadow extends the tint without changing the layout. */
+.demo-component-props .demo-field-active {
+    border-radius: 8px;
+    background: #eeedf7;
+    box-shadow: 0 0 0 6px #eeedf7;
+    transition:
+        background-color 120ms ease,
+        box-shadow 120ms ease;
+}
+
+/* Background only: the theme keeps its own border colours for focus and invalid states. */
+.demo-component-props .demo-control {
+    background: #f7f8fd;
+}
+
+.demo-component-props .demo-button-primary {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}

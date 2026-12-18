@@ -1,0 +1,219 @@
+/* Customization gallery and example page layout. */
+
+.example-groups {
+    display: grid;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.example-group + .example-group {
+    border-top: 1px solid var(--blue-light);
+    padding-top: 1.75rem;
+}
+
+.example-group > h2 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.example-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+    gap: 1.25rem;
+}
+
+.example-card {
+    display: block;
+    border: 1px solid var(--blue-light);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-decoration: none;
+    background: #fff;
+    transition:
+        border-color 0.2s ease-in-out,
+        box-shadow 0.2s ease-in-out;
+}
+
+.example-card:hover,
+.example-card:focus-visible {
+    border-color: var(--blue);
+    box-shadow: 0 6px 20px rgba(10, 0, 82, 0.08);
+}
+
+.example-card h3 {
+    margin: 0.75rem 0 0.5rem;
+    font-family: 'Archivo Expanded', sans-serif;
+    font-size: 1.125rem;
+}
+
+.example-card p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.example-level {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.75rem;
+    background: var(--blue-soft);
+}
+
+.example-level-beginner {
+    background: #e6f4ea;
+}
+
+.example-level-advanced {
+    background: #fdf0e1;
+}
+
+.example-level-professional {
+    background: #ece8fb;
+}
+
+.example-level-journey {
+    background: var(--blue-dark);
+    color: #fff;
+}
+
+.example-back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.example-try {
+    margin-top: 0.75rem !important;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    background: var(--blue-extralight);
+}
+
+.example-stage {
+    padding: 1.5rem;
+}
+
+.example-code {
+    margin: 1.5rem 0 4rem;
+    border: 1px solid var(--blue-light);
+    border-radius: 8px;
+}
+
+.example-code summary {
+    cursor: pointer;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+}
+
+.example-code pre {
+    margin: 0;
+    padding: 1rem;
+    overflow: auto;
+    max-height: 36rem;
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 0 0 8px 8px;
+    font-size: 0.8rem;
+    line-height: 1.55;
+}
+
+/* ------------------------------------------------------------------ */
+/* Shared layout for examples with a side panel and a loading state     */
+/* ------------------------------------------------------------------ */
+
+.example-split {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.example-panel {
+    position: sticky;
+    top: 1rem;
+    border-radius: 8px;
+    background: var(--blue-extralight);
+    padding: 1rem 1.25rem;
+    font-size: 0.875rem;
+}
+
+.example-panel h3 {
+    margin: 1rem 0 0.5rem;
+    font-size: 0.95rem;
+}
+
+.example-panel h3:first-child {
+    margin-top: 0;
+}
+
+.example-facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 1rem;
+    margin: 0;
+}
+
+.example-facts dt {
+    font-weight: 600;
+}
+
+.example-facts dd {
+    margin: 0;
+}
+
+.example-json,
+.example-log {
+    margin: 0.5rem 0 0;
+    max-height: 12rem;
+    overflow: auto;
+    border-radius: 6px;
+    background: #fff;
+    padding: 0.5rem 0.75rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+}
+
+.example-log {
+    list-style: none;
+}
+
+@media (max-width: 900px) {
+    .example-split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .example-panel {
+        position: static;
+    }
+}
+
+.demo-skeleton {
+    border-radius: 8px;
+    padding: 3rem 1rem;
+    text-align: center;
+    background: linear-gradient(90deg, #f1f5f9, #e2e8f0, #f1f5f9);
+    background-size: 200% 100%;
+    animation: demo-shimmer 1.2s linear infinite;
+    color: #64748b;
+}
+
+.demo-error {
+    color: #b91c1c;
+}
+
+@keyframes demo-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .demo-skeleton {
+        animation: none;
+    }
+}

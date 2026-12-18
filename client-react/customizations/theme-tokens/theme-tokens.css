@@ -1,0 +1,79 @@
+/* ------------------------------------------------------------------ */
+/* Theme tokens example: presets set --fc-* tokens on the form          */
+/* ------------------------------------------------------------------ */
+
+.demo-theme {
+    transition: background-color 0.2s ease-in-out;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.demo-theme-formcentric {
+    --fc-primary: #473f7d;
+    --fc-focus: #0a0052;
+    --fc-text: #0a0052;
+    --fc-muted: #473f7d;
+    --fc-border-control: #b5b2cb;
+    --fc-surface-muted: #f7f8fd;
+    --fc-surface-active: #f0f2fc;
+    --fc-radius: 4px;
+}
+
+.demo-theme-ocean {
+    --fc-primary: #0e7490;
+    --fc-focus: #155e75;
+    --fc-border-control: #67a3b5;
+    --fc-surface-active: #cffafe;
+    --fc-radius: 1rem;
+    --fc-field-gap: 1.75em;
+    --fc-control-padding: 0.9em;
+}
+
+.demo-theme-night {
+    background: #0f172a;
+    --fc-primary: #a5b4fc;
+    --fc-on-primary: #0f172a;
+    --fc-focus: #c7d2fe;
+    --fc-surface: #1e293b;
+    --fc-surface-muted: #273449;
+    --fc-surface-active: #334155;
+    --fc-text: #e2e8f0;
+    --fc-muted: #cbd5e1;
+    --fc-placeholder: #94a3b8;
+    --fc-border-control: #64748b;
+    --fc-border-subtle: #475569;
+    --fc-border-muted: #334155;
+    --fc-danger: #fca5a5;
+    --fc-danger-strong: #fecaca;
+    --fc-danger-surface: #450a0a;
+    --fc-danger-border: #7f1d1d;
+    --fc-success: #86efac;
+    --fc-shadow: #0008;
+    --fc-hover-overlay: #ffffff14;
+    --fc-pressed-overlay: #ffffff29;
+    color-scheme: dark;
+}
+
+.demo-theme-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.demo-theme-chip {
+    border: 1px solid var(--blue-light);
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+    background: #fff;
+    color: var(--blue-dark);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.demo-theme-chip[aria-pressed='true'] {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+}

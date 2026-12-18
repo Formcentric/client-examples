@@ -1,0 +1,174 @@
+/* The example page around the form: stage controls and a plain insurer site. */
+
+.claim-stages {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--blue-light);
+    border-radius: 8px;
+    background: var(--blue-extralight);
+}
+
+.claim-stages h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.claim-stages ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.claim-stages button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.9rem 0.35rem 0.35rem;
+    border: 1px solid var(--blue-light);
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--blue-dark);
+    font: inherit;
+    font-size: 0.9375rem;
+    cursor: pointer;
+}
+
+.claim-stages button span {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--blue-soft);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.claim-stages button[data-done] span {
+    background: var(--blue-light);
+}
+
+.claim-stages button[aria-current='step'] {
+    border-color: var(--blue-dark);
+    background: var(--blue-dark);
+    color: #ffffff;
+}
+
+.claim-stages button[aria-current='step'] span {
+    background: #ffffff;
+    color: var(--blue-dark);
+}
+
+.claim-stages button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.claim-stages__note p {
+    margin: 0;
+}
+
+.claim-stages__try {
+    margin-top: 0.5rem !important;
+    color: var(--blue);
+}
+
+.claim-notice {
+    padding: 0.75rem 1rem;
+    border-left: 4px solid #f59e0b;
+    background: #fffbeb;
+}
+
+.claim-site {
+    overflow: hidden;
+    border: 1px solid #d5dde5;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.claim-site__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.5rem;
+    background: #12355b;
+    color: #c9d6e3;
+    font-size: 0.875rem;
+}
+
+.claim-site__mark {
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.claim-site__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 2rem;
+    padding: 1.5rem;
+}
+
+.claim-site__aside {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+}
+
+.claim-site__aside > div:first-child:empty {
+    display: none;
+}
+
+.claim-site__help {
+    padding: 1rem;
+    border-radius: 6px;
+    background: #f3f6f9;
+    font-size: 0.875rem;
+    color: #1c2833;
+}
+
+.claim-site__help h2 {
+    margin: 0 0 0.5rem;
+    font-size: 0.9375rem;
+    color: #12355b;
+}
+
+.claim-site__help ul {
+    margin: 0;
+    padding-left: 1.1rem;
+}
+
+@media (max-width: 900px) {
+    .claim-site__layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.claim-code-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    padding-inline: 1rem;
+}
+
+.claim-code-chip {
+    border: 1px solid var(--blue-light);
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+    background: #fff;
+    color: var(--blue-dark);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.claim-code-chip[aria-pressed='true'] {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+}

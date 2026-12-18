@@ -1,0 +1,24 @@
+{
+    "name": "formcentric-react-bridge-app",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "pnpm run dev-cloud",
+        "dev-cloud": "FORMCENTRIC_ENV=cloud vite",
+        "dev-headless": "FORMCENTRIC_ENV=headless vite"
+    },
+    "dependencies": {
+        "@formcentric/client": "catalog:",
+        "@demo/react": "workspace:*",
+        "react": "catalog:",
+        "react-dom": "catalog:"
+    },
+    "devDependencies": {
+        "@types/node": "^25.0.0",
+        "@types/react": "catalog:",
+        "@types/react-dom": "catalog:",
+        "@vitejs/plugin-react": "^4.7.0",
+        "typescript": "^5.8.2",
+        "vite": "^7.1.5"
+    }
+}

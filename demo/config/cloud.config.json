@@ -1,0 +1,17 @@
+{
+    "fcForms": [
+        {
+            "id": "4f0b07af-9e57-4bac-81a2-1fd612712754",
+            "name": "Contact"
+        },
+        {
+            "id": "1033d0aa-c6b7-4755-913e-7d3658f741c1",
+            "name": "Event"
+        }
+    ],
+    "fcClaimForm": {
+        "id": "1c2e160a-85e7-436c-9ad6-0029fd953e09",
+        "name": "Motor claim"
+    },
+    "fcUrl": "https://form.formcentric.com/headless-server/"
+}

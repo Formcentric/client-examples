@@ -1,0 +1,24 @@
+/* Runtime handle example: the toolbar outside the form. The panel layout is in demo/css/customizations.css. */
+
+.demo-runtime-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.demo-runtime-chip {
+    border: 1px solid var(--blue-light);
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+    background: #fff;
+    color: var(--blue-dark);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.demo-runtime-chip:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

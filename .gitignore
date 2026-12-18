@@ -3,6 +3,7 @@
 .fleet
 .idea
 .vscode
+AGENTS.md
 
 # Node dependencies (workspace root + all packages)
 node_modules
@@ -18,13 +19,19 @@ logs
 .env.*
 !.env.example
 
-# React build output
-react/dist
+# Build outputs
+dist/
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Next.js generated files
+client-react/next/.next
+client-react/next/next-env.d.ts
 
 # Nuxt dev/build outputs
-nuxt/.output
-nuxt/.data
-nuxt/.nuxt
-nuxt/.nitro
-nuxt/.cache
-nuxt/dist
+.nuxt/
+client/nuxt-bridge/.output
+client/nuxt-bridge/.data
+client/nuxt-bridge/.nitro
+client/nuxt-bridge/.cache

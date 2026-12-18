@@ -1,0 +1,64 @@
+/* ------------------------------------------------------------------ */
+/* Custom regions example                                               */
+/* ------------------------------------------------------------------ */
+
+.demo-progress {
+    margin-bottom: 1rem;
+}
+
+.demo-progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.demo-progress progress {
+    width: 100%;
+    height: 0.5rem;
+    accent-color: #473f7d;
+}
+
+.demo-answer-count {
+    margin: 0 0 0.75rem;
+    font-size: 0.875rem;
+    color: #473f7d;
+}
+
+.demo-success {
+    text-align: center;
+    padding: 1rem;
+}
+
+.demo-success-icon {
+    width: 3rem;
+    height: 3rem;
+    color: #166534;
+}
+
+.demo-success-values {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 32rem;
+    margin: 1.5rem auto 0;
+    text-align: left;
+}
+
+.demo-success-values div {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 0.5rem;
+}
+
+.demo-success-values dt {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.demo-success-values dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}

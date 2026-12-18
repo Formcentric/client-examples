@@ -1,0 +1,11 @@
+{
+    "files": [],
+    "references": [
+        { "path": "./client-react" },
+        { "path": "./client-react/next" },
+        { "path": "./client/nuxt-bridge" },
+        { "path": "./client-react/react" },
+        { "path": "./client/react-bridge" },
+        { "path": "./demo/react" }
+    ]
+}

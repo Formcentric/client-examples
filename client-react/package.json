@@ -1,0 +1,36 @@
+{
+    "name": "@demo/client-react",
+    "private": true,
+    "type": "module",
+    "exports": {
+        "./customizations": "./customizations/CustomizationExample.tsx",
+        "./customizations/catalog": "./customizations/catalog.ts",
+        "./customizations/sources": "./customizations/sources.ts"
+    },
+    "dependencies": {
+        "@base-ui/react": "^1.9.0",
+        "@demo/react": "workspace:*",
+        "@emotion/react": "^11.14.0",
+        "@emotion/styled": "^11.14.1",
+        "@fontsource-variable/public-sans": "^5.3.1",
+        "@formcentric/client-react": "catalog:",
+        "@mui/material": "^9.6.0",
+        "@mui/x-date-pickers": "^9.19.0",
+        "@phosphor-icons/react": "^2.1.10",
+        "class-variance-authority": "^0.7.1",
+        "cn": "^0.5.2",
+        "date-fns": "^4.4.0",
+        "react": "catalog:",
+        "react-day-picker": "^10.0.2",
+        "react-dom": "catalog:",
+        "shadcn": "^4.24.1",
+        "tw-animate-css": "^1.4.0"
+    },
+    "devDependencies": {
+        "@types/node": "^25.0.0",
+        "@types/react": "catalog:",
+        "@types/react-dom": "catalog:",
+        "tailwindcss": "^4.3.5",
+        "typescript": "^5.8.2"
+    }
+}
